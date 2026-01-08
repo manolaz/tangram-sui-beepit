@@ -4,6 +4,8 @@ import { Box, Container, Flex, Heading } from "@radix-ui/themes";
 import { useState } from "react";
 import { Counter } from "./Counter";
 import { CreateCounter } from "./CreateCounter";
+import { CheckoutWidget, MerchantWidgetProps, MerchantWidgetState } from '@beep-it/checkout-widget';
+import { BeepPurchaseAsset, CreateProductPayload } from '@beep-it/sdk-core';
 
 function App() {
   const currentAccount = useCurrentAccount();
@@ -53,6 +55,24 @@ function App() {
             <Heading>Please connect your wallet</Heading>
           )}
         </Container>
+
+        <CheckoutWidget
+          publishableKey="your-publishable-key"
+          primaryColor="#007bff"
+          labels={{
+            scanQr: "Scan QR Code to Pay",
+            paymentLabel: "My Store Checkout",
+          }}
+          assets={[
+            {
+              assetId: "product-uuid-123",
+              quantity: 2,
+              name: "Premium Coffee",
+              description: "Fresh roasted arabica beans",
+            },
+          ]}
+          serverUrl="https://api.justbeep.it/" // optional
+        />
       </Container>
     </>
   );
